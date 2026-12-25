@@ -255,7 +255,7 @@ extension View {
             ),
             onUpdate: {}
         )
-        .presentationDetents([.fraction(0.75)])
+        .presentationDetents([.fraction(0.8)])
     }
 }
 

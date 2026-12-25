@@ -57,7 +57,7 @@ struct UpdatePromptSheet: View {
 
     /// A partial height keeps the sheet on Liquid Glass; a forced prompt cannot be resized.
     private var detents: Set<PresentationDetent> {
-        offer.isForced ? [.fraction(0.75)] : [.fraction(0.75), .large]
+        offer.isForced ? [.fraction(0.8)] : [.fraction(0.8), .large]
     }
 
     var body: some View {
