@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/UpdatePrompt/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/UpdatePrompt/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS-17%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="iOS 17+">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
@@ -24,11 +24,19 @@ ContentView()
 
 ## Screenshots
 
-Captured from the example app on an iOS 26 simulator by CI.
+Captured from the example app on an iOS 27 simulator by CI.
 
 | Optional update | Forced update | Dark mode |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/optional-light.png" alt="Optional update sheet with release notes, Update, Later and Skip buttons" width="260"> | <img src="docs/screenshots/forced-light.png" alt="Forced update sheet with only an Update button" width="260"> | <img src="docs/screenshots/optional-dark.png" alt="Optional update sheet in dark mode" width="260"> |
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/forced-dark.png" alt="Forced update sheet with only an Update button, in dark mode" width="260">
+
+</details>
 
 ## Features
 
@@ -38,7 +46,7 @@ Captured from the example app on an iOS 26 simulator by CI.
 - 🔢 **Correct version math**: `1.10` is newer than `1.9`, `1.0` equals `1.0.0`, and `2.0-beta.2` comes before `2.0`.
 - ⛔️ **Forced updates** below a minimum version: no *Later*, no *Skip*, no swipe to dismiss.
 - 🙅 **Respectful**: *Skip This Version* is remembered, *Later* waits a configurable interval, and nobody is asked to install a version their OS cannot run.
-- 🧊 **Liquid Glass** sheet and buttons on iOS 26 / macOS 26, materials on iOS 17 to 18.
+- 🧊 **Liquid Glass** sheet and buttons on iOS 26+ / macOS 26+, materials on iOS 17 to 18.
 - 🧠 **Pure decision engine** (`UpdateDecisionEngine`) with no I/O and no clock, fully unit tested.
 - 🧵 **Swift 6 strict concurrency**, `@Observable`, zero dependencies, tested with Swift Testing and JSON fixtures.
 
@@ -54,7 +62,7 @@ or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/UpdatePrompt", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/UpdatePrompt", from: "1.1.0")
 ]
 ```
 
@@ -209,7 +217,7 @@ Both network sources also accept a `URLSession`, for example one configured with
 
 ## How it looks on each OS
 
-| | iOS 26 / macOS 26 | iOS 17 – 18 / macOS 14 – 15 |
+| | iOS 26+ / macOS 26+ | iOS 17 – 18 / macOS 14 – 15 |
 | --- | --- | --- |
 | Sheet | System Liquid Glass sheet at a partial height | `.regularMaterial` presentation background |
 | Buttons | `.glassProminent` and `.glass` | `.borderedProminent` and `.bordered` |
@@ -227,7 +235,7 @@ open UpdatePromptDemo.xcodeproj
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+ / macOS 14+ (Liquid Glass automatically on 26+)
 
 ## Contributing
